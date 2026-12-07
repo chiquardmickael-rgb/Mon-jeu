@@ -12,6 +12,11 @@ Jeu d'arcade Android : des bulles colorées remontent l'écran, éclate-les avan
 
 ## Récupérer l'APK depuis ton téléphone
 
+**Le plus simple :** ouvre https://github.com/chiquardmickael-rgb/Mon-jeu/releases/latest
+dans le navigateur du téléphone, touche **PopParty.apk** puis ouvre le fichier téléchargé.
+
+Autre méthode (fichier zip dans les Artifacts) :
+
 1. Sur GitHub, ouvre l'onglet **Actions** du dépôt.
 2. Choisis le workflow **Build APK**. Il se lance tout seul à chaque push sur `main`.
    Pour le lancer à la main : bouton **Run workflow**.
