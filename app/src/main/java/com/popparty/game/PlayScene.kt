@@ -655,7 +655,7 @@ class PlayScene(game: Game, private val level: LevelDef) : Scene(game) {
         val outK = if (t > INTRO_TIME - 0.35f) Ease.smooth((t - (INTRO_TIME - 0.35f)) / 0.35f) else 0f
         val cy = H * 0.45f + (1f - inK) * H * 0.6f - outK * H * 0.8f
         val hint = level.number == 1
-        val half = if (hint) 330f else 240f
+        val half = if (level.index == 0) 330f else if (hint) 265f else 215f
         val accent = Worlds.accents[level.world]
         Gfx.fill.color = Gfx.alpha(Color.BLACK, (90 * (1f - outK)).toInt())
         c.drawRect(0f, 0f, W, H, Gfx.fill)
@@ -670,17 +670,17 @@ class PlayScene(game: Game, private val level: LevelDef) : Scene(game) {
         y += 70f
         Gfx.text(c, "${level.duration.toInt()} secondes", W / 2f, y, 44f, Gfx.alpha(Gfx.OUTLINE, 200), Color.WHITE, outlineScale = 0f)
         if (hint) {
-            y += 85f
+            y += 100f
             val sp = Worlds.specialType(level.world)
-            val demo = Bubble(sp, W / 2f - 330f, y + 20f, 54f, 0, palette[0], 0f)
+            val demo = Bubble(sp, W / 2f - 330f, y, 54f, 0, palette[0], 0f)
             demo.appear = 1f
             demo.age = game.time
             demo.amp = 0f
             BubbleArt.draw(c, demo, game.time)
-            Gfx.text(c, "Nouveau : ${Worlds.specialNames[level.world]}", W / 2f + 40f, y - 2f, 44f, accent, Color.WHITE, outlineScale = 0.15f)
-            Gfx.text(c, Worlds.specialHints[level.world], W / 2f + 40f, y + 52f, 36f, Gfx.OUTLINE, outlineScale = 0f)
+            Gfx.text(c, "Nouveau : ${Worlds.specialNames[level.world]}", W / 2f + 40f, y - 26f, 44f, accent, Color.WHITE, outlineScale = 0.15f)
+            Gfx.text(c, Worlds.specialHints[level.world], W / 2f + 40f, y + 28f, 36f, Gfx.OUTLINE, outlineScale = 0f)
             if (level.index == 0) {
-                y += 120f
+                y += 135f
                 val bomb = Bubble(BubbleType.BOMB, W / 2f - 330f, y, 46f, 0, Color.BLACK, 0f)
                 bomb.appear = 1f
                 bomb.amp = 0f
@@ -698,16 +698,16 @@ class PlayScene(game: Game, private val level: LevelDef) : Scene(game) {
         Gfx.text(c, "PAUSE", W / 2f, cy - 300f, 110f, Color.WHITE, Worlds.accents[level.world])
     }
 
-    private fun starPanelY(): Float = H * 0.5f - 420f
+    private fun starPanelY(): Float = H * 0.5f - 410f
 
     private fun drawResultPanel(c: Canvas, title: String, titleColor: Int) {
         Gfx.fill.color = Gfx.alpha(Color.rgb(20, 8, 40), 140)
         c.drawRect(0f, 0f, W, H, Gfx.fill)
         val cy = H * 0.5f
-        Gfx.panel(c, 70f, cy - 640f, W - 70f, cy + 200f, Worlds.panelColors[level.world], Worlds.accents[level.world])
+        Gfx.panel(c, 70f, cy - 710f, W - 70f, cy + 200f, Worlds.panelColors[level.world], Worlds.accents[level.world])
         val k = Ease.elasticOut(min(1f, stateTime / 0.9f))
         c.save()
-        c.translate(W / 2f, cy - 560f)
+        c.translate(W / 2f, cy - 615f)
         c.scale(k, k)
         c.rotate(sin(game.time * 2f) * 3f)
         Gfx.text(c, title, 0f, 0f, 120f, titleColor)

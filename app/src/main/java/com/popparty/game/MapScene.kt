@@ -195,7 +195,7 @@ class MapScene(game: Game) : Scene(game) {
         Gfx.text(c, Worlds.names[world].uppercase(), W / 2f + 80f, top + 148f, 88f, Color.WHITE, Gfx.OUTLINE)
         var ws = 0
         for (i in 0 until 5) ws += game.save.stars(world * 5 + i)
-        Gfx.star(c, W / 2f - 20f, top + 290f, 34f, Color.rgb(255, 215, 0))
+        Gfx.star(c, W / 2f - 50f, top + 290f, 34f, Color.rgb(255, 215, 0))
         Gfx.text(c, "$ws / 15", W / 2f + 80f, top + 290f, 54f, Color.WHITE)
     }
 

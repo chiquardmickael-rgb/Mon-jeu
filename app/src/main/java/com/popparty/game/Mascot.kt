@@ -219,7 +219,7 @@ class Mascot {
             for (side in intArrayOf(-1, 1)) {
                 val ex = side * s * 0.34f
                 if (mood == SAD) {
-                    c.drawLine(ex - side * s * 0.2f, ey - s * 0.4f, ex + side * s * 0.16f, ey - s * 0.5f, Gfx.stroke)
+                    c.drawLine(ex - side * s * 0.18f, ey - s * 0.54f, ex + side * s * 0.18f, ey - s * 0.4f, Gfx.stroke)
                 } else {
                     Gfx.rect.set(ex - s * 0.2f, ey - s * 0.66f, ex + s * 0.2f, ey - s * 0.4f)
                     c.drawArc(Gfx.rect, 200f, 140f, false, Gfx.stroke)
